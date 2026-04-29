@@ -1,0 +1,6827 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)https://onlinecourses.nptel.ac.in/noc26_cs37/student/home -->
+<html lang="en" class=""><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="preconnect" href="https://www.youtube.com/">
+     
+        <script src="./Introduction To Internet Of Things - Course Progress_files/cb=gapi.loaded_0" async=""></script><script async="" src="./Introduction To Internet Of Things - Course Progress_files/js"></script>
+        <script>
+           window.dataLayer = window.dataLayer || [];
+           function gtag(){dataLayer.push(arguments);}
+                    gtag('js', new Date());
+                    gtag('config', 'G-4FM68DFLTL');
+        </script>
+    
+    <!-- Comment : PWA entry point seized below, this will redirect app to PWA -->
+    <!--<script type="text/jscript" src="/modules/explorer/_static/js/mobile_redirect.js" charset="utf-8"></script>-->
+    <!--<base href="https://onlinecourses.nptel.ac.in/noc26_cs37/">--><base href=".">
+    
+    <link rel="icon" href="https://storage.googleapis.com/swayam2-node/assets/img/favicon.ico">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/152x152.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/167x167.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/180x180.png">
+    <link rel="icon" type="image/png" sizes="196x196" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/196x196.png">
+    
+    
+  <title>
+    Introduction To Internet Of Things -
+    
+  
+  Course Progress
+
+  </title>
+
+    <!-- jQuery should be imported first -->
+    <script src="./Introduction To Internet Of Things - Course Progress_files/jquery.min.js.download"></script>
+    <script src="./Introduction To Internet Of Things - Course Progress_files/registry.js.download"></script>
+
+
+    <!-- The following translated strings are used in activity-generic.js and should be
+    declared before that file is imported. -->
+<script>
+/* =========================================================
+   Copy / Paste Protection + Warning Popup
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", function () {
+
+/* Detect assessment / subjective / programming assignment pages */
+
+var url = new URL(window.location.href);
+
+// ---- Query param detection ----
+var params = url.searchParams;
+var hasQueryMatch =
+  params.has("assessment") ||
+  params.has("progassignment");
+
+// ---- Path segment detection ----
+var segments = url.pathname
+  .toLowerCase()
+  .split("/")
+  .filter(Boolean);
+
+var hasPathMatch =
+  segments.includes("subjective") ||
+  segments.includes("assessment") ||
+  segments.includes("progassignment");
+
+var isAssessment = hasQueryMatch || hasPathMatch;
+
+if (!isAssessment) {
+  return;
+}
+
+
+  var warningVisible = false;
+  var popup = document.getElementById("cpWarning");
+
+  function showCpWarning() {
+    if (warningVisible || !popup) return;
+    warningVisible = true;
+    popup.style.display = "block";
+  }
+
+  window.hideCpWarning = function () {
+    if (!popup) return;
+    popup.style.display = "none";
+    warningVisible = false;
+  };
+
+  function emitWarning() {
+    window.dispatchEvent(new CustomEvent("copy-paste-blocked"));
+    showCpWarning();
+  }
+
+  /* Right‑click */
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+    emitWarning();
+  });
+
+  /* Clipboard */
+  ["copy", "cut", "paste"].forEach(function (evt) {
+    document.addEventListener(evt, function (e) {
+      e.preventDefault();
+      emitWarning();
+    });
+  });
+
+  /* Keyboard shortcuts */
+  document.addEventListener("keydown", function (e) {
+    var isMac = navigator.platform &&
+      navigator.platform.toUpperCase().includes("MAC");
+    var ctrlOrCmd = isMac ? e.metaKey : e.ctrlKey;
+    var key = (e.key || "").toLowerCase();
+
+    if (ctrlOrCmd && ["c", "x", "v"].includes(key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      emitWarning();
+      return;
+    }
+
+    if (ctrlOrCmd && ["u", "s", "p"].includes(key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      emitWarning();
+      return;
+    }
+
+    if (
+      e.key === "F12" ||
+      (ctrlOrCmd && e.shiftKey && ["i", "j", "k"].includes(key))
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      emitWarning();
+    }
+  });
+});
+</script>
+    <script>
+      // inline translations
+      var trans = {};
+
+      
+      trans.CHECK_ANSWER_TEXT =
+          " Check Answer ";
+
+      
+      trans.CHECK_ANSWERS_TEXT =
+          " Check Answers ";
+
+      
+      trans.SHOW_ANSWER_TEXT =
+          " Skip and Show Answer ";
+
+      
+      trans.SAVE_ANSWERS_TEXT =
+          " Save Answers ";
+
+      
+      trans.SAVE_DRAFT_TEXT =
+          " Save Draft ";
+
+      
+      trans.SUBMIT_ANSWERS_TEXT =
+          " Submit Answers ";
+
+      
+      trans.SUBMIT_ASSIGNMENT_TEXT =
+          " Submit Assignment ";
+
+      
+      trans.SUBMIT_REVIEW_TEXT =
+          " Submit Review ";
+
+      
+      trans.SELECT_ANSWER_PROMPT =
+          " Please click one of the buttons for your answer. ";
+
+      
+      trans.ALL_CORRECT_TEXT =
+          " All your answers are correct! ";
+
+      
+      trans.NUM_CORRECT_TEXT =
+          " Number of questions you answered correctly ";
+
+      
+      trans.YOUR_SCORE_TEXT =
+          " You received a score on this assessment of ";
+
+      
+      trans.LESSONS_TO_REVIEW_TEXT =
+          " Here are lessons you could review to improve your score ";
+
+      
+      trans.PERFECT_SCORE_SAVE_TEXT =
+          " Congratulations! Press the \'Submit Answers\' button to submit your grade. ";
+
+      
+      trans.GENERIC_SAVE_TEXT =
+          " Press the \'Submit Answers\' button below to save your scores. You can also edit your answers above before clicking \'Submit Answers\'. ";
+
+      
+      trans.SUBMIT_ASSIGNMENT_CONFIRMATION =
+          " Are you sure you want to submit this assignment? ";
+
+      
+      trans.SUBMIT_REVIEW_CONFIRMATION =
+          " Are you sure you want to submit this review? ";
+
+      
+      trans.CONFIRMATION_EXPLANATION =
+          " You cannot edit or delete it after you have done so. ";
+    </script>
+
+    
+  <meta name="viewport" content="width=device-width, user-scalable=no">
+  <link rel="icon" href="https://storage.googleapis.com/swayam2-node/assets/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="152x152" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/152x152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/167x167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/180x180.png">
+  <link rel="icon" type="image/png" sizes="196x196" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/196x196.png">
+  <link href="./Introduction To Internet Of Things - Course Progress_files/main.css" rel="stylesheet" type="text/css">
+  <link href="./Introduction To Internet Of Things - Course Progress_files/nptel(1).css" rel="stylesheet" type="text/css">
+  <link href="./Introduction To Internet Of Things - Course Progress_files/chosen.min.css" rel="stylesheet" type="text/css">
+  <!-- Comment: Upto  max device width 992px will be considered as Mobile Device & responsive css loaded there -->
+  <link href="./Introduction To Internet Of Things - Course Progress_files/minimal.mobile.css" rel="stylesheet" type="text/css" media="only screen and (max-device-width: 992px)">
+  <link rel="stylesheet" href="./Introduction To Internet Of Things - Course Progress_files/material-design-iconic-font.min.css">
+
+<style>
+
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #fafafa;
+  z-index: 1000;
+  overflow-x: hidden;
+  white-space: nowrap;
+  transition: 0.5s;
+  box-shadow: 0 5.5px 5px 0 rgba(0, 0, 0, 0.24), 0 9px 18px 0 rgba(0, 0, 0, 0.18);
+}
+
+.sidenav a {
+  padding: 15px 8px 15px 32px;
+  text-decoration: none;
+  font-size: 14px;
+  color: #1c1c28;
+  display: block;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.sidenav a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sidenav div.active a{
+  font-weight: bold;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 5px;
+  right: 20px;
+  font-size: 32px;
+  padding-right: 0px;
+}
+
+#courseSidenavHeader{
+  min-height: 100px;
+  font-size: 16px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding-left: 35px;
+  padding-right: 50px;
+  white-space: normal;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+
+@media only screen and (min-device-width: 992px) {
+    .outlineHeaderMobile {
+        display: none;
+    }
+}
+
+@media only screen and (max-device-width: 991px){
+    .outlineHeaderMobile {
+        display: block;
+    }
+}
+
+</style>
+
+  <!-- jQuery should be imported first -->
+  <script src="./Introduction To Internet Of Things - Course Progress_files/jquery.min(1).js.download"></script>
+  <script src="./Introduction To Internet Of Things - Course Progress_files/chosen.jquery.min.js.download"></script>
+  <script src="./Introduction To Internet Of Things - Course Progress_files/butterbar.js.download"></script>
+  <link rel="stylesheet" type="text/css" href="./Introduction To Internet Of Things - Course Progress_files/butterbar.css" media="screen">
+  <script src="./Introduction To Internet Of Things - Course Progress_files/main.js.download"></script>
+
+  <!--<script src="//www.google.com/jsapi" type="text/javascript"></script>-->
+  <script src="./Introduction To Internet Of Things - Course Progress_files/loader.js.download"></script>
+
+  <script type="text/javascript">
+    function addScript(src, callback) {
+      var r = false;
+      var existed = true;
+      var element = document.getElementById(src);
+      if (!element) {
+        existed = false;
+        element = document.createElement('script');
+        element.src = src;
+        element.type = 'text/javascript';
+        element.setAttribute('id', src);
+      }
+      if (callback != null) {
+        element.onload = element.onreadystatechagne = function() {
+          if (!r && (!this.readyState || this.readyState == 'complete')) {
+            r = true;
+            callback();
+          }
+        }
+      }
+      if (!existed) document.body.appendChild(element);
+    }
+    function getStudentProgress() {
+      
+      ajax_server.get_progress();
+      
+    }
+    function prettyfyCode() {
+      prettyPrint();
+    }
+    function showButterBar() {
+      
+      var regConfirmationMsg = "Thank you for registering for the course. Click the Announcements tab for important information.";
+      if(window.location.hash == '#registration_confirmation') {
+        cbShowMsg(regConfirmationMsg);
+        setTimeout(function() {cbHideMsg();}, 20000);
+      }
+      
+      var regClosedMsg = "Registrations for this course are not open.";
+      if(window.location.hash == '#registration_closed') {
+        cbShowMsg(regClosedMsg);
+        setTimeout(function() {cbHideMsg();}, 20000);
+      }
+    }
+    function loadOtherJs(callback) {
+      var c = getStudentProgress;
+      if (null != callback) {
+        c = function() {
+           callback();
+           getStudentProgress();
+        }
+      }
+      addScript('https://storage.googleapis.com/swayam2-node/assets/lib/google-code-prettify/prettify.js', prettyfyCode);
+      addScript('https://storage.googleapis.com/swayam2-node/modules/nptel/assets/js/activity-generic-1.3.js', null);
+      addScript('https://storage.googleapis.com/swayam2-node/modules/nptel/assets/js/main.js', c);
+    }
+    function downloadJsAtLoad() { loadOtherJs(null); }
+
+    google.charts.load('current', {packages: ['corechart']});
+    google.charts.setOnLoadCallback(downloadJsAtLoad);
+  </script><script type="text/javascript" charset="UTF-8" src="./Introduction To Internet Of Things - Course Progress_files/loader(1).js.download"></script>
+
+  <script>
+  // Comment: Mobile: Open hamburger menu
+  function openNav() {
+    document.getElementById("courseSidenav").style.width = "85%";
+  }
+
+  // Comment: Mobile: Close hamburger menu
+  function closeNav() {
+    document.getElementById("courseSidenav").style.width = "0";
+  }
+
+  // Comment: Mobile: Set header color of hamburger menu similar to Site navbar color
+  $(document).ready(function(){
+      var siteNavbarColor = $("#gcb-nav-x").css("background-color");
+      $("#courseSidenavHeader").css("background-color", siteNavbarColor);
+  });
+
+  </script>
+ <!--Popup form for to show before opening google form-->
+
+<link id="load-css-0" rel="stylesheet" type="text/css" href="./Introduction To Internet Of Things - Course Progress_files/tooltip.css"><link id="load-css-1" rel="stylesheet" type="text/css" href="./Introduction To Internet Of Things - Course Progress_files/util.css"><script type="text/javascript" charset="UTF-8" src="./Introduction To Internet Of Things - Course Progress_files/jsapi_compiled_default_module.js.download"></script><script type="text/javascript" charset="UTF-8" src="./Introduction To Internet Of Things - Course Progress_files/jsapi_compiled_graphics_module.js.download"></script><script type="text/javascript" charset="UTF-8" src="./Introduction To Internet Of Things - Course Progress_files/jsapi_compiled_ui_module.js.download"></script><script type="text/javascript" charset="UTF-8" src="./Introduction To Internet Of Things - Course Progress_files/jsapi_compiled_corechart_module.js.download"></script></head><body data-gcb-page-locale="en_US" style="">
+        </div>
+    </div>
+</div>
+
+<style>
+.modal-content > .modal-header {
+   background: #993333;
+}
+.modal-dialog {
+    width: 800px;
+}
+@media (max-width: 768px) {
+  .modal-dialog.modal-sm {
+    width: 300px;
+    margin: 30px auto;
+  }
+}
+</style>
+
+<script>
+catch(e){
+        jQuery.noConflict();
+        $("#myModal").modal('show');
+    }
+}
+function close_popup(){
+    $(".close").click();
+}
+</script>
+
+ 
+
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "Course",
+      "@id": "https://onlinecourses.nptel.ac.in/noc26_cs37/",
+      "name": "Introduction To Internet Of Things",
+      "description": "",
+      "provider": {
+        "@type":"Organization",
+        "name":"National Programme on Technology Enhanced Learning",
+        "sameAs":"http://nptel.iitm.ac.in"
+      },
+      "grantsCredential": "False",
+      "isAccessibleForFree" : "",
+
+      "hasCourseInstance" : [
+      {
+        "inLanguage" : "en",
+        "audioLanguage" : ["en"],
+        "startDate" : "2026-01-18T18:30:00.000000Z"
+        }
+      ],
+      
+        "image" : "/modules/nptel/assets/img/nptel-logo.png"
+      
+    }
+  </script>
+
+
+    
+
+    
+
+    <script>
+      var eventXsrfToken = '1777267449/WmMUew-MC7kxQEsZlgNpLhk3LcbURpattJgfYAX53CU=';
+      
+        var gcbCanRecordStudentEvents = true;
+      
+
+      
+        var transientStudent = false;
+      
+    </script>
+
+    
+      <script type="text/javascript" src="./Introduction To Internet Of Things - Course Progress_files/plusone.js.download" gapi_processed="true"></script>
+    
+
+    <script>
+      function gcb_edit_hook_point(key) {
+        window.location=('dashboard?action=edit_html_hook&key=' +
+            encodeURIComponent(key));
+      }
+      $(function() {
+        // TODO(nretallack): This duplicates code in
+        // modules/dashboard/resources/js/view.js.
+        function parseJson(s) {
+          var xssiPrefix = ")]}'";
+          return JSON.parse(s.replace(xssiPrefix, ''));
+        }
+
+        $("#locale-select").change(function() {
+          var localeSelect = $("#locale-select");
+          var request = JSON.stringify({
+            xsrf_token: localeSelect.data("xsrf-token"),
+            payload: {
+              selected: localeSelect.val()
+            }
+          });
+          $.ajax({
+            url: "rest/locale",
+            type: "POST",
+            data: {request: request},
+            dataType: "text",
+            success: function(data) {
+              data = parseJson(data);
+              if (data.status == 200) {
+                window.location.reload();
+              }
+            }
+          });
+        });
+      });
+    </script>
+
+    
+      
+      
+    
+
+    <div class="gcb-html-hook" id="base-before-head-tag-ends"><!-- base.before_head_tag_ends --></div>
+  
+
+  
+    <div class="invisiblePopupDiv" id="termsDiv">
+       <div class="gcb-pull-right">
+       <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" class="closeXButton" onclick="hidePopupDiv(&quot;termsDiv&quot;); return false;">X</a>
+       </div>
+       <iframe src="./Introduction To Internet Of Things - Course Progress_files/terms.html" class="popupIframe"></iframe>
+      </div>
+    <div class="invisiblePopupDiv" id="honorDiv">
+       <div class="gcb-pull-right">
+       <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" class="closeXButton" onclick="hidePopupDiv(&quot;honorDiv&quot;); return false;">X</a>
+       </div>
+       <iframe src="./Introduction To Internet Of Things - Course Progress_files/honor_code.html" class="popupIframe"></iframe>
+      </div>
+    <div class="invisiblePopupDiv" id="faqDiv">
+       <div class="gcb-pull-right">
+       <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" class="closeXButton" onclick="hidePopupDiv(&quot;faqDiv&quot;); return false;">X</a>
+       </div>
+       <iframe src="./Introduction To Internet Of Things - Course Progress_files/faq.html" class="popupIframe"></iframe>
+    </div>
+
+    <div class="gcb-html-hook" id="base-after-body-tag-begins"><!-- base.after_body_tag_begins --></div>
+
+
+    <!-- Copy/Paste Warning Popup -->
+<style>
+  .cp-warning-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 99999;
+  }
+
+  .cp-warning-popup {
+    background: #fff;
+    max-width: 420px;
+    margin: 15% auto;
+    padding: 20px 25px;
+    border-radius: 6px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    font-family: Arial, sans-serif;
+  }
+
+  .cp-warning-popup h3 {
+    margin-top: 0;
+    color: #c62828;
+  }
+
+  .cp-warning-popup button {
+    margin-top: 15px;
+    padding: 6px 15px;
+    border: none;
+    background: #1976d2;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .cp-warning-popup button:hover {
+    background: #125ca1;
+  }
+</style>
+
+<div class="cp-warning-overlay" id="cpWarning">
+  <div class="cp-warning-popup">
+    <h3>Warning</h3>
+    <p>
+      Right click,copy, cut, or paste is not allowed.
+    </p>
+    <button onclick="hideCpWarning()">OK</button>
+  </div>
+</div>
+
+    
+      <script>
+        // Course-Builder specific setup for Google Tag Manager.  Iff
+        // Tag Managers is enabled, the values in the dataLayer list of
+        // dicts is made available to Tag Manager macros.
+        dataLayer = [{
+          'course_title': 'Introduction To Internet Of Things',
+          'event': 'default',  // Explicit value meaning not-really-set.
+          }];
+
+        function gcbSetPageInfo(dict) {
+          dataLayer.push(dict);
+        }
+
+        // Invoke page-specific block so that any calls to gcbReportPageInfo()
+        // are made before we hit the Tag Manager call, below.
+        
+  if ('gcbSetPageInfo' in window) {
+    gcbSetPageInfo({
+      'page_type': 'student_profile',
+    });
+  }
+
+      </script>
+
+      
+    
+
+    <!-- ButterBar -->
+    <div class="gcb-butterbar-container">
+      <div id="gcb-butterbar-top" class="gcb-butterbar" style="margin-top:50px" aria-live="polite">
+        <p id="gcb-butterbar-message"></p>
+        <a id="gcb-butterbar-close">X</a>
+      </div>
+    </div>
+
+    
+        <!-- header starts -->
+        <!-- Swayam CSS -->
+<link href="./Introduction To Internet Of Things - Course Progress_files/bootstrap.min.css" rel="stylesheet">
+<!--<link href="https://storage.googleapis.com/swayam2-node/assets/css/swayam_css/main.css" rel="stylesheet">-->
+<link rel="icon" href="https://storage.googleapis.com/swayam2-node/assets/img/favicon.ico">
+<link rel="apple-touch-icon" sizes="152x152" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/180x180.png">
+<link rel="icon" type="image/png" sizes="196x196" href="https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/ico/196x196.png">
+<link rel="stylesheet" href="./Introduction To Internet Of Things - Course Progress_files/font-awesome.min.css">
+<!-- Swayam JS -->
+<script src="./Introduction To Internet Of Things - Course Progress_files/jquery.js.download"></script>
+<script src="./Introduction To Internet Of Things - Course Progress_files/bootstrap.min.js.download"></script>
+
+<style>
+    /* Overriding from nptel.css */
+    #gcb-nav-x {
+        background-color: #993333;
+    }
+
+    #gcb-nav-x > .gcb-aux > a,
+    #gcb-nav-x > .gcb-aux > a:visited,
+    #gcb-nav-x > .gcb-aux {
+        color: #ffffff;
+    }
+
+    .dropdown>a:focus, .dropdown>a:hover, .dropdown>a:active {
+    text-decoration: none;
+    }
+
+    .top-bar {
+        padding: 5px 0;
+        color: #333333;
+        font-size: 10px;
+        font-weight: 500
+    }
+
+    .top-navigation {
+        text-align: right
+    }
+
+    @media (max-width: 767px) {
+        .top-navigation {
+            text-align: center
+        }
+    }
+
+    @media (max-width: 767px) {
+        .top-left {
+            text-align: center
+        }
+    }
+
+    .top-navigation {
+      font-size: 14px;
+      margin: 15px 0;
+    }
+
+    .top-navigation a {
+        color: #666666;
+        padding: 0px 4px 0px 4px;
+        font-size: 14px;
+        font-weight: 300
+    }
+
+    .top-navigation a:hover {
+      color: #0099cc;
+      text-decoration: none;
+    }
+
+    .navbar {
+        margin: 0px;
+        background: #FFFFFF;
+        padding: 0px;
+        border: none
+    }
+
+    .navbar-brand{
+        padding: 0;
+        float: none;
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    .dropdown-menu>li>a {
+        padding: 5px 15px 5px 15px
+    }
+
+    .dropdown-menu>li:hover>a,
+    .dropdown-menu>li>a:focus,
+    .dropdown-menu>li>a:active {
+        color: #FFFFFF;
+        background:#0099cc;
+    }
+
+    .dropdown-menu li:first-child{
+        border-top: 4px solid #ff8811;
+        padding-top:10px;
+    }
+
+    .dropdown-menu li:last-child{
+        padding-bottom:10px;
+    }
+
+    .dropdown-menu li:hover .normalimg,
+    .dropdown-menu li a:hover .normalimg,
+    .dropdown-menu li a:focus .normalimg{
+        display:none;
+    }
+
+    .dropdown-menu li:hover .selectedimg,
+    .dropdown-menu li a:hover .selectedimg,
+    .dropdown-menu li a:focus .selectedimg{
+        display:inline-block;
+    }
+
+    .selectedimg{
+        display:none;
+    }
+
+    .dropdown-menu {
+        background: #ffffff;
+        padding: 0px;
+        margin-right: 5px;
+        margin-top: 20px;
+        text-align: left;
+        right: 0;
+        left: auto;
+    }
+
+    a{
+        color: #347AB7;
+    }
+
+    /* Comment : dropdown menu created specific to mobile responsive version */
+    @media only screen and (max-width: 767px) {
+        .dropdown-menu {
+            width: 250px;
+            margin: auto;
+            margin-top: 20px;
+            position: absolute;
+            left: 0;
+            right: 0;
+        }
+    }
+</style>
+
+
+<header role="banner">
+    <!--Top Bar [START]-->
+    <div class="top-bar">
+      <div class="container">
+        <div class="row">
+          <!-- Comment: small device griding changed from 3:9 to 4:8 for header menu -->
+          <div class="col-sm-4 col-xs-12 top-left">
+              <a class="navbar-brand" href="https://swayam.gov.in/">
+                  <img src="./Introduction To Internet Of Things - Course Progress_files/swayam_logo.png" alt="swayam-logo">
+              </a>
+
+              
+              <a href="https://swayam.gov.in/nc_details/NPTEL">
+                  <img src="./Introduction To Internet Of Things - Course Progress_files/NPTEL_logo_128.png" alt="nc-logo" width="48px" height="48px">
+              </a>
+              
+          </div>
+          <div class="col-sm-8 col-xs-12">
+            <div class="top-navigation">
+                <!--<a href="/about">About Swayam</a> |-->
+                <!--<a href="/explorer">All Courses</a> |-->
+                <!--<a href="/nc_details/">National Coordinators</a> |-->
+                <!--<a href="https://nptel.ac.in/LocalChapter/">Local Chapters</a>-->
+                <div class="dropdown">
+                     
+                        <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/#" class="dropdown-toggle" data-toggle="dropdown">kushbahadursingh@gmail.com <i class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu">
+                            
+
+                            
+
+                            
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+                            <li>
+                                <a href="https://onlinecourses.nptel.ac.in/profile">
+                                    <img src="./Introduction To Internet Of Things - Course Progress_files/icon_my_profile_normal.png" class="normalimg" alt="Go to my profile">
+                                    <img src="./Introduction To Internet Of Things - Course Progress_files/icon_my_profile_selected.png" class="selectedimg" alt="">
+                                    MY PROFILE
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://swayam.gov.in/mycourses">
+                                    <img src="./Introduction To Internet Of Things - Course Progress_files/icon_my_courses_normal.png" class="normalimg" alt="Go to my courses">
+                                    <img src="./Introduction To Internet Of Things - Course Progress_files/icon_my_courses_selected.png" class="selectedimg" alt="">
+                                    MY COURSES
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://onlinecourses.nptel.ac.in/mycertificates">
+                                    <img src="./Introduction To Internet Of Things - Course Progress_files/icon_my_certifications_normal.png" class="normalimg" alt="Go to my courses">
+                                    <img src="./Introduction To Internet Of Things - Course Progress_files/icon_my_certifications_selected.png" class="selectedimg" alt="">
+                                    MY CERTIFICATIONS
+                                </a>
+                            </li>
+                            
+
+                            
+                                <li class="divider"></li>
+                            
+
+                            <li>
+                                <a href="https://swayam-sso.swayam2.ac.in/firebase_signout?client_id=swayam-node1-production">
+                                    <img src="./Introduction To Internet Of Things - Course Progress_files/icon_sign_out_normal.png" class="normalimg" alt="Go to Sign out">
+                                    <img src="./Introduction To Internet Of Things - Course Progress_files/icon_sign_out_selected.png" class="selectedimg" alt="">
+                                    SIGN-OUT
+                                </a>
+                            </li>
+                        </ul>
+                      
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--Top Bar [END]-->
+</header>
+
+        
+    
+
+    
+
+<div id="courseSidenav" class="sidenav visible-xs visible-sm">
+  <div id="courseSidenavHeader" style="background-color: rgb(153, 51, 51);">
+      <a href="javascript:void(0)" class="closebtn" style="color: #ffffff;" onclick="closeNav()">×</a>
+      Introduction To Internet Of Things
+  </div>
+  <div class="gcb-html-hook" id="base-after-navbar-begins"><!-- base.after_navbar_begins --></div>
+        <div>
+          
+          <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/announcements" style="margin-top: 10px;"> <i class="fa fa-bell" aria-hidden="true" style="margin-right: 32px;width: 16px;"></i> Announcements</a>
+        </div>
+        <div>
+          
+          <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/course"> <i class="fa fa-list-alt" aria-hidden="true" style="margin-right: 32px;width: 16px;"></i> Course outline</a>
+        </div>
+        <div>
+          
+          <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/preview"> <i class="fa fa-info-circle" aria-hidden="true" style="margin-right: 32px;width: 16px;"></i> About the Course</a>
+        </div>
+        <hr style="margin: 15px 0;">
+        
+          <div>
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" > <i class="fa fa-question-circle-o" style="margin-right: 32px;width: 16px;" aria-hidden="true"></i> Q&amp;A</a>
+          </div>
+        
+        
+          <div class="active">
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/student/home"> <i class="fa fa-line-chart" style="margin-right: 32px;width: 16px;" aria-hidden="true"></i> Course Progress</a>
+          </div>
+         
+        
+              <div>
+                
+                <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/student/mentor"> <i class="fa fa-user" style="margin-right: 32px;width: 16px;" aria-hidden="true"></i> Mentor</a>
+              </div>
+              
+        
+        
+         <li class="active">
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assignment_review">Review Assignment</a>
+          </li>
+        <div class="gcb-html-hook" id="base-before-navbar-ends"><!-- base.before_navbar_ends --></div>
+</div>
+
+  <!-- nav bar -->
+  <div class="gcb-nav gcb-complex" id="gcb-nav-x">
+    <div class="gcb-aux">
+      <a class="gcb-nav-course-title" href="https://swayam.gov.in/explorer?ncCode=NPTEL">NPTEL</a>
+      <span class="gcb-nav-course-title">»</span>
+      <a class="gcb-nav-course-title" href="https://onlinecourses.nptel.ac.in/noc26_cs37/course">Introduction To Internet Of Things</a>
+      <div class="gcb-pull-right visible-lg visible-md"><ul class="clearfix">
+
+        <!-- left-aligned links in order -->
+        <div class="gcb-html-hook" id="base-after-navbar-begins"><!-- base.after_navbar_begins --></div>
+        <li>
+          
+          <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/announcements">Announcements</a>
+        </li>
+        <li>
+          
+          <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/preview">About the Course</a>
+        </li>
+        
+          <li>
+            
+                <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/forum" onclick="event.preventDefault();redirect_confirmation_form()"> Q&amp;A</a>
+          </li>
+        
+        
+          <li class="active">
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/student/home">Progress</a>
+          </li>
+         
+        
+              <li>
+                
+                <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/student/mentor">Mentor</a>
+              </li>
+              
+        
+        
+
+          <li>
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assignment_review">Review Assignment</a>
+          </li>
+          
+              <li>
+                
+                <a href="https://onlinecourses.nptel.ac.in/course_recommendations">Course Recommendations&nbsp;<img src="./Introduction To Internet Of Things - Course Progress_files/recommendation.gif"></a>
+              </li>
+          
+        <!---->
+
+        <!-- right-aligned links are in order -->
+       <!-- -->
+        
+          
+            <!-- <li class="gcb-pull-right">
+              
+              <a href="/">My Courses</a>
+            </li> -->
+          
+        
+        <div class="gcb-html-hook" id="base-before-navbar-ends"><!-- base.before_navbar_ends --></div>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="outlineHeaderMobile text-center"> <span class="pull-left" style="padding: 2px;" onclick="openNav()"> <i class="fa fa-lg fa-bars" aria-hidden="true"></i> </span>
+    <!-- Comment: Blank div will get content added dynamically -->
+    <div style="display: inline-block;"> </div>
+</div>
+
+
+    <!-- top section -->
+
+   <div id="gcb-main-body" class="clearfix">
+    <div class="is-wrapper">
+      <div class="gcb-aux">
+        
+
+        <div class="gcb-html-hook" id="base-after-top-content-ends"><!-- base.after_top_content_ends --></div>
+
+        <!-- main section -->
+        
+
+<div id="gcb-main">
+
+   <div class="hidden-xs hidden-sm" style="display: inline-block;">
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="gcb-nav" id="gcb-nav-left" role="navigation">
+
+  
+     
+    <br>
+     
+    
+      
+    
+  
+
+  <!-- Comment : Columns layout used to for proper layouting. 'gcb-col-12' - Columns 12 taken to have full width instead of 90% -->
+  <div class="gcb-cols">
+  <div class="gcb-col-12 gcb-aside">
+  <h2>Course outline</h2>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_16">
+  <div class="unit_heading" id="unit_heading_16" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_16&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 0 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_16">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=354" id="assessment_354">Practice: Week 0 : Assignment 0</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-354">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+                  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_18">
+  <div class="unit_heading" id="unit_heading_18" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_18&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 1 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_18">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=18&amp;lesson=19" id="lesson_19">Lecture 1: Introduction to IoT- Part-I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-19">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=18&amp;lesson=20" id="lesson_20">Lecture 2: Introduction to IoT- Part-II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-20">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=18&amp;lesson=21" id="lesson_21">Lecture 3: Sensing</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-21">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=18&amp;lesson=22" id="lesson_22">Lecture 4: Actuation</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-22">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=18&amp;lesson=23" id="lesson_23">Lecture 5: Basics of IoT Networking- Part- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-23">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=18&amp;lesson=24" id="lesson_24">Week 1 : Lecture materials</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-24">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=18&amp;lesson=25" id="lesson_25">Week 1 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-25">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=355" id="assessment_355">Quiz: Week 1 : Assignment 1</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-355">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=18&amp;lesson=215" id="lesson_215">Assignment 1 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-215">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_27">
+  <div class="unit_heading" id="unit_heading_27" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_27&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 2 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_27">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=27&amp;lesson=28" id="lesson_28">Lecture 6: Basics of IoT Networking-Part II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-28">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=27&amp;lesson=29" id="lesson_29">Lecture 7: Basics of IoT Networking-Part- III</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-29">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=27&amp;lesson=30" id="lesson_30">Lecture 8: Basics of IoT Networking- Part-IV</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-30">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=27&amp;lesson=31" id="lesson_31">Lecture 9: Connectivity Technologies- Part-I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-31">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=27&amp;lesson=32" id="lesson_32">Lecture 10: Connectivity Technologies- Part-II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-32">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=27&amp;lesson=33" id="lesson_33">Lecture material of Week 2</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-33">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=27&amp;lesson=305" id="lesson_305">Week 2 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-305">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=356" id="assessment_356">Quiz: Week 2 : Assignment 2</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-356">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=27&amp;lesson=216" id="lesson_216">Assignment 2 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-216">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_36">
+  <div class="unit_heading" id="unit_heading_36" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_36&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 3 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_36">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=36&amp;lesson=37" id="lesson_37">Lecture 11:Connectivity Technologies- Part-III</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-37">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=36&amp;lesson=38" id="lesson_38">Lecture 12: Connectivity Technologies- Part- IV</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-38">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=36&amp;lesson=39" id="lesson_39">Lecture 13: Connectivity Technologies- Part- V</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-39">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=36&amp;lesson=40" id="lesson_40">Lecture 14: Sensor Networks- Part- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-40">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=36&amp;lesson=41" id="lesson_41">Lecture 15: Sensor Networks- Part- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-41">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=36&amp;lesson=42" id="lesson_42">Lecture material of Week 3</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-42">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=36&amp;lesson=304" id="lesson_304">Week 3 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-304">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=357" id="assessment_357">Quiz: Week 3 : Assignment 3</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-357">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=36&amp;lesson=220" id="lesson_220">Assignment 3 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-220">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_45">
+  <div class="unit_heading" id="unit_heading_45" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_45&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 4 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_45">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=45&amp;lesson=46" id="lesson_46">Lecture 16: Sensor Networks- Part-III</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-46">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=45&amp;lesson=47" id="lesson_47">Lecture 17: Sensor Networks- Part- IV</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-47">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=45&amp;lesson=48" id="lesson_48">Lecture 18: Sensor Networks- Part- V</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-48">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=45&amp;lesson=49" id="lesson_49">Lecture 19: UAV Networks</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-49">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=45&amp;lesson=50" id="lesson_50">Lecture 20: Machine to Machine Communication</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-50">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=45&amp;lesson=51" id="lesson_51">Lecture material of Week 4</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-51">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=45&amp;lesson=306" id="lesson_306">Week 4 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-306">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=358" id="assessment_358">Quiz: Week 4 : Assignment 4</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-358">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=45&amp;lesson=226" id="lesson_226">Assignment 4 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-226">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_55">
+  <div class="unit_heading" id="unit_heading_55" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_55&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 5 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_55">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=55&amp;lesson=56" id="lesson_56">Lecture 21 : Interoperability in Internet of Things</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-56">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=55&amp;lesson=57" id="lesson_57">Lecture 22 : Introduction to Arduino- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-57">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=55&amp;lesson=58" id="lesson_58">Lecture 23 : Introduction to Arduino- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-58">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=55&amp;lesson=59" id="lesson_59">Lecture 24 : Integration of Sensors and Actuators with Arduino- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-59">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=55&amp;lesson=60" id="lesson_60">Lecture 25 : Integration of Sensors and Actuators with Arduino- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-60">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=55&amp;lesson=61" id="lesson_61">Lecture material of Week 5</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-61">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=55&amp;lesson=309" id="lesson_309">Week 5 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-309">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=359" id="assessment_359">Quiz: Week 5 : Assignment 5</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-359">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=55&amp;lesson=231" id="lesson_231">Assignment 5 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-231">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_64">
+  <div class="unit_heading" id="unit_heading_64" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_64&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 6 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_64">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=64&amp;lesson=65" id="lesson_65">Lecture 26: Introduction to Python Programming- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-65">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=64&amp;lesson=66" id="lesson_66">Lecture 27: Introduction to Python Programming- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-66">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=64&amp;lesson=67" id="lesson_67">Lecture 28: Introduction to Raspberry Pi- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-67">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=64&amp;lesson=68" id="lesson_68">Lecture 29: Introduction to Raspberry Pi- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-68">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=64&amp;lesson=69" id="lesson_69">Lecture 30: Implementation of IoT with Raspberry Pi- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-69">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=64&amp;lesson=70" id="lesson_70">Lecture material of Week 6</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-70">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=64&amp;lesson=308" id="lesson_308">Week 6 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-308">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=360" id="assessment_360">Quiz: Week 6 : Assignment 6</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-360">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=64&amp;lesson=236" id="lesson_236">Assignment 6 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-236">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_74">
+  <div class="unit_heading" id="unit_heading_74" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_74&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 7 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_74">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=74&amp;lesson=75" id="lesson_75">Lecture 31 : Implementation of IoT with Raspberry Pi- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-75">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=74&amp;lesson=76" id="lesson_76">Lecture 32 : Implementation of IoT with Raspberry Pi- III</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-76">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=74&amp;lesson=77" id="lesson_77">Lecture 33 : Software Defined Networking- Part- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-77">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=74&amp;lesson=78" id="lesson_78">Lecture 34 : Software Defined Networking- Part- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-78">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=74&amp;lesson=79" id="lesson_79">Lecture 35 : Software Defined IoT Networking- Part- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-79">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=74&amp;lesson=80" id="lesson_80">Lecture material of Week 7</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-80">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=74&amp;lesson=307" id="lesson_307">Week 7 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-307">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=361" id="assessment_361">Quiz: Week 7 : Assignment 7</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-361">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=74&amp;lesson=244" id="lesson_244">Assignment 7 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-244">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_83">
+  <div class="unit_heading" id="unit_heading_83" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_83&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 8 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_83">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=83&amp;lesson=84" id="lesson_84">Lecture 36 : Software Defined IoT Networking- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-84">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=83&amp;lesson=85" id="lesson_85">Lecture 37 : Cloud Computing-Fundamental</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-85">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=83&amp;lesson=86" id="lesson_86">Lecture 38 : Cloud Computing-Service Model</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-86">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=83&amp;lesson=87" id="lesson_87">Lecture 39 : Cloud Computing-Service Management and Security</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-87">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=83&amp;lesson=88" id="lesson_88">Lecture 40 : Cloud Computing- Case Studies</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-88">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=83&amp;lesson=89" id="lesson_89">Lecture material of Week 8</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-89">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=83&amp;lesson=312" id="lesson_312">Week 8 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-312">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=370" id="assessment_370">Quiz: Week 8 : Assignment 8</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-370">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=83&amp;lesson=251" id="lesson_251">Assignment 8 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-251">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_92">
+  <div class="unit_heading" id="unit_heading_92" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_92&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 9 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_92">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=92&amp;lesson=93" id="lesson_93">Lecture 41 : Cloud Computing- Practical</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-93">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=92&amp;lesson=94" id="lesson_94">Lecture 42 : Sensor-Cloud- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-94">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=92&amp;lesson=95" id="lesson_95">Lecture 43 : Sensor-Cloud- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-95">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=92&amp;lesson=96" id="lesson_96">Lecture 44 : Fog Computing- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-96">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=92&amp;lesson=97" id="lesson_97">Lecture 45 : Fog Computing- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-97">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=92&amp;lesson=98" id="lesson_98">Lecture material of Week 9</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-98">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=92&amp;lesson=310" id="lesson_310">Week 9 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-310">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=371" id="assessment_371">Quiz: Week 9 : Assignment 9</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-371">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=92&amp;lesson=256" id="lesson_256">Assignment 9 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-256">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_101">
+  <div class="unit_heading" id="unit_heading_101" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_101&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 10 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_101">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=101&amp;lesson=102" id="lesson_102">Lecture 46 : Smart Cities and Smart Homes- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-102">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=101&amp;lesson=103" id="lesson_103">Lecture 47 : Smart Cities and Smart Homes- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-103">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=101&amp;lesson=104" id="lesson_104">Lecture 48 : Smart Cities and Smart Homes- III</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-104">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=101&amp;lesson=105" id="lesson_105">Lecture 49 : Connected Vehicles- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-105">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=101&amp;lesson=106" id="lesson_106">Lecture 50 : Connected Vehicles- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-106">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=101&amp;lesson=107" id="lesson_107">Lecture material of Week 10</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-107">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=101&amp;lesson=311" id="lesson_311">Week 10 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-311">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=372" id="assessment_372">Quiz: Week 10 : Assignment 10</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-372">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=101&amp;lesson=261" id="lesson_261">Assignment 10 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-261">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_111">
+  <div class="unit_heading" id="unit_heading_111" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_111&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 11 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_111">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=111&amp;lesson=112" id="lesson_112">Lecture 51: Smart Grid- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-112">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=111&amp;lesson=113" id="lesson_113">Lecture 52: Smart Grid- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-113">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=111&amp;lesson=114" id="lesson_114">Lecture 53: Industrial Internet of Things- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-114">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=111&amp;lesson=115" id="lesson_115">Lecture 54: Industrial Internet of Things- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-115">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=111&amp;lesson=116" id="lesson_116">Lecture 55: Data Handling and Analytics- I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-116">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=111&amp;lesson=117" id="lesson_117">Lecture material of Week 11</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-117">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=111&amp;lesson=314" id="lesson_314">Week 11 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-314">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=374" id="assessment_374">Quiz: Week 11 : Assignment 11</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-374">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=111&amp;lesson=262" id="lesson_262">Assignment 11 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-262">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <div class="unit_navbar" id="unit_navbar_121">
+  <div class="unit_heading" id="unit_heading_121" onclick="toggleSubUnitNavBar(&quot;subunit_navbar_121&quot;)"><a href="https://onlinecourses.nptel.ac.in/noc26_cs37/" onclick="javascript:event.preventDefault();">
+     Week 12 </a></div>
+    
+      <ul class="subunit_navbar_other" id="subunit_navbar_121">
+    
+            
+              
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+        
+          
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=121&amp;lesson=122" id="lesson_122">Lecture 56: Data Handling and Analytics- II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-122">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=121&amp;lesson=123" id="lesson_123">Lecture 57: Case Study: Agriculture</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-123">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=121&amp;lesson=124" id="lesson_124">Lecture 58: Case Study: Healthcare</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-124">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=121&amp;lesson=125" id="lesson_125">Lecture 59: Activity Monitoring (Case Study ) - I</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-125">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=121&amp;lesson=126" id="lesson_126">Lecture 60:  Activity Monitoring  (Case Study) - II</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-126">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=121&amp;lesson=127" id="lesson_127">Lecture material of Week 12</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-127">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+                
+            
+          
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=121&amp;lesson=313" id="lesson_313">Week 12 Feedback Form</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-313">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+                
+            
+          
+          
+        
+          
+          
+            
+                
+                  
+    
+      <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+    
+          
+            
+            <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/assessment?name=375" id="assessment_375">Quiz: Week 12 : Assignment 12</a>          
+          
+            <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-375">
+</div>
+          
+        </div></li>
+  
+                
+            
+          
+        
+          
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+                  
+    <li class="subunit_other">
+  <div class="gcb-left-activity-title-with-progress gcb-nav-pa" style="word-wrap: break-word">
+      <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/unit?unit=121&amp;lesson=264" id="lesson_264">Assignment 12 Solution</a>
+      
+        <div class="gcb-progress-icon-holder"><img alt="Completed" title="Completed" class="gcb-progress-icon gcb-progress-icon-holder-completed" id="progress-state-html-264">
+</div>
+      
+    </div></li>
+    
+  
+                
+            
+          
+          
+        
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+            
+          </ul></div>
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    &nbsp;
+  </div>
+  </div>
+
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+
+
+
+
+</div>
+
+<style>
+  #loading-img-popup {
+        background: url(https://storage.googleapis.com/swayam2-node/assets/img/swayam_images/loading_48px.gif) bottom no-repeat;
+        height: 100%;
+        z-index: 1001;
+  }
+  .overlay {
+        background: #e9e9e9;
+        display: none;
+        position: absolute;
+        top: -50px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        opacity: 0.8;
+        z-index: 1001;
+  }
+
+  .gcb-progress-icon-holder-completed {
+      content: url("https://storage.googleapis.com/swayam2-node/assets/img/completed.png")
+  }
+
+  .gcb-progress-icon-holder-in-progress {
+      content: url("https://storage.googleapis.com/swayam2-node/assets/img/in_progress.png")
+  }
+</style>
+
+<script>
+    function payment_status(){
+        $('#payment_status_data').text('');
+        $(".overlay").show();
+        xsrf_token = $("#xsrf_token").val();
+        $.ajax({
+            type:"POST",
+            url:'rest/exam_payment_status',
+            dataType:'text',
+            data:JSON.stringify({'xsrf_token':xsrf_token}),
+            success:function(response){
+                $(".overlay").hide();
+                if(response){
+                  let XSSI_PREFIX =  ")]}'"
+                  let payload_data = JSON.parse(response.replace(XSSI_PREFIX, ''));
+                  if(payload_data.status==200){
+                    $('#payment_status_data').text(payload_data.message);
+                  }else{
+                    $('#payment_status_data').text(payload_data.message);
+                  }
+                }
+                else{
+                   $('#payment_status_data').text('Error while fetching payment status, please try after some time');
+                }
+            },
+            error:function (response) {
+               $(".overlay").hide();
+               if (response){
+                 let XSSI_PREFIX =  ")]}'"
+                 response_text = response.responseText
+                 let payload_data = JSON.parse(response_text.replace(XSSI_PREFIX, ''))
+                 $('#payment_status_data').text(payload_data.message);
+               }
+            }
+        });
+    }
+
+    function downloadHallTicket(){
+        $.ajax({
+            type: "GET",
+            url: 'download_hall_ticket',
+            dataType: 'text',
+            success: function(response){
+                if(response){
+                    let XSSI_PREFIX = ")]}'"
+                    let payload_data = JSON.parse(response.replace(XSSI_PREFIX, ''));
+
+                    if(payload_data.payload){
+                        let payload = JSON.parse(payload_data.payload);
+                        if(payload.status == 'success' && payload.download_url){
+                            window.open(payload.download_url, '_blank');
+                        } else {
+                            alert(payload_data.message || 'Unable to download hall ticket.');
+                        }
+                    } else {
+                        alert(payload_data.message || 'Unable to download hall ticket.');
+                    }
+                } else {
+                    alert('Error while downloading hall ticket, please try again later.');
+                }
+            },
+            error: function (response) {
+                if (response && response.responseText){
+                    let XSSI_PREFIX = ")]}'"
+                    try {
+                        let payload_data = JSON.parse(response.responseText.replace(XSSI_PREFIX, ''));
+                        alert(payload_data.message || 'Unable to download hall ticket.');
+                    } catch (e) {
+                        alert('Error while downloading hall ticket, please try again later.');
+                    }
+                } else {
+                    alert('Network error. Please check your connection and try again.');
+                }
+            }
+        });
+    }
+</script>
+   </div>
+
+
+  <!-- Comment : Broken syntax fixed, below table can be viewed by scrolling and without distrubing other page content -->
+  <div class="gcb-article tab-content" role="main" style="margin: 10px 0;" id="gcb-content">
+     
+    
+
+    
+  
+    <style>
+  @media screen and (min-width: 992px) {
+     .gcb-article{
+       margin: 20px 0 !important;
+     }
+  }
+  .rowContent{
+    padding: 10px 20px;
+  }
+  p a{
+    padding-left: 20px;
+    font-size: 16px;
+  }
+  a{
+    color: #347AB7;
+  }
+  .mainpage:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+  .pageFont{
+    font-size: 16px;
+    width: 80%;
+    float:left
+  }
+  .course_wise_progress{
+    float: right;
+    padding-right: 50px;
+  }
+  @media (max-width: 768px){
+    .course_wise_progress{
+        padding-left:100px;
+        float:none;
+        padding-right:0px;
+    }
+  }
+  .assessment_wise_table td{
+    width: 90%
+  }
+  @media only screen and (max-width: 767px){
+    .assessment_wise_table td{
+    width: 60%
+    }
+  }
+  .pie{
+    --w:100px;
+    width: var(--w);
+    aspect-ratio: 1;
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .pie:before {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    inset: 0;
+    background: conic-gradient(var(--c) calc(var(--p)*1%),#0000 0);
+    -webkit-mask:radial-gradient(farthest-side,#0000 calc(99% - var(--b)),#000 calc(100% - var(--b)));
+    mask:radial-gradient(farthest-side,#0000 calc(99% - var(--b)),#000 calc(100% - var(--b)));
+  }
+  .collapsible {
+    background-color: #bfc8cd;
+    color: #444;
+    cursor: pointer;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 20px;
+    }
+  .active2, .collapsible:hover {
+    background-color: #ddd;
+  }
+  .content {
+    padding: 0 18px;
+    display: none;
+    overflow: hidden;
+    background-color: #f1f1f1;
+  }
+  .cache_mesasge{
+    padding-left: 20px;
+  }
+  .grading_notes_mesasge{
+    font-size: 12px;
+  }
+  tr, td {
+    padding: 10px 10px
+  }
+  table {
+  display: block;
+  max-height: 300px;
+  overflow-y: scroll;
+  }
+  table.table_progress_info{
+  overflow-y:hidden;
+  height: 110px;
+  font-size: 14px;
+  }
+  table.table_progress_info th{
+  border: none;
+  vertical-align: middle;
+  }
+  .table_progress_unitwise{
+  font-size: 14px;
+  }
+  .table_progress_unitwise td{
+  border: none;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  white-space:nowrap;
+  max-width: 30ch;
+  }
+  .table_progress_unitwise thead{
+  border-bottom: 1px solid #bfc8cd;
+  }
+</style>
+
+<div class="mainpage">
+    <div class="row">
+        <div class="col-xs-12 col-sm-6">
+            
+            <table class="table_progress_info">
+                <tbody><tr>
+                    <th>Date enrolled</th>
+                    <td>
+                        2026-01-22
+                    </td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>
+                        kushbahadursingh@gmail.com
+                    </td>
+                </tr>
+                <tr>
+                    <th>Name</th>
+                    <td>
+                        Kush Bahadur singh
+                    </td>
+                </tr>
+            </tbody></table>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            
+                <div class="course_wise_progress">
+                    
+                    <div class="pie" style="--p:3.87;--b:10px;--c:#003366;" data-scale-color="#ffb400">
+                        3.87%
+                    </div>
+                    <div><p>Course Progress</p></div>
+                </div>
+            
+        </div>
+    </div>
+    <br>
+    
+    
+        <button type="button" class="collapsible rowContent" data-toggle="collapse" href="#assessment_wise_progress">
+            Assessment scores</button>
+        <div id="assessment_wise_progress" class="in" style="height: auto;">
+            <div class="cache_mesasge">
+                    <span style="font-size:10px"><i><b>NOTE</b>: Please scroll down to see all assignment scores</i></span>
+            </div>
+            <table class="assessment_wise_table">
+                
+                    <tbody><tr>
+                        <td>Week 1 : Assignment 1:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 1 : Assignment 1">&nbsp;&nbsp;<b>100.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 2 : Assignment 2:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 2 : Assignment 2">&nbsp;&nbsp;<b>95.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 3 : Assignment 3:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 3 : Assignment 3">&nbsp;&nbsp;<b>92.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 4 : Assignment 4:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 4 : Assignment 4">&nbsp;&nbsp;<b>90.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 5 : Assignment 5:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 5 : Assignment 5">&nbsp;&nbsp;<b>100.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 6 : Assignment 6:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 6 : Assignment 6">&nbsp;&nbsp;<b>86.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 7 : Assignment 7:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 7 : Assignment 7">&nbsp;&nbsp;<b>100.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 8 : Assignment 8:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 8 : Assignment 8">&nbsp;&nbsp;<b>93.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 9 : Assignment 9:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 9 : Assignment 9">&nbsp;&nbsp;<b>96.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 10 : Assignment 10:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 10 : Assignment 10">&nbsp;&nbsp;<b>100.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 11 : Assignment 11:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 11 : Assignment 11">&nbsp;&nbsp;<b>98.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 12 : Assignment 12:</td>
+                        <td>
+                            
+                                <span id="assessment-score-Week 12 : Assignment 12">&nbsp;&nbsp;<b>100.0</b></span>
+                            
+                        </td>
+                    </tr>
+                
+            </tbody></table>
+        </div>
+        <br><br>
+    
+
+    
+        <button type="button" class="collapsible rowContent" data-toggle="collapse" href="#unit_wise_progress">
+            Unit wise Progress
+        </button>
+        <div id="unit_wise_progress" class="collapse">
+            
+                <div class="cache_mesasge">
+                    <span style="font-size:10px"><i><b>NOTE</b>: The latest Course and Unit progress will be
+                        reflected within 24 hours.</i></span>
+                </div>
+            
+            <table class="table_progress_unitwise">
+                <colgroup>
+                    <col span="1" style="width: 10%;">
+                    <col span="1" style="width: 15%;">
+                    <col span="1" style="width: 15%;">
+                </colgroup>
+                <thead>
+                <tr>
+                    <th>Unit</th>
+                    <th>Lesson Progress</th>
+                    <th>Assignments Progress</th>
+                </tr>
+                </thead>
+                
+                    <tbody>
+                
+                    <tr>
+                        <td>Week 1</td>
+                        <td>
+                            
+                            <progress id="file2_18" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_18" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 2</td>
+                        <td>
+                            
+                            <progress id="file2_27" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_27" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 3</td>
+                        <td>
+                            
+                            <progress id="file2_36" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_36" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 4</td>
+                        <td>
+                            
+                            <progress id="file2_45" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_45" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 5</td>
+                        <td>
+                            
+                            <progress id="file2_55" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_55" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 6</td>
+                        <td>
+                            
+                            <progress id="file2_64" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_64" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 7</td>
+                        <td>
+                            
+                            <progress id="file2_74" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_74" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 8</td>
+                        <td>
+                            
+                            <progress id="file2_83" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_83" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 9</td>
+                        <td>
+                            
+                            <progress id="file2_92" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_92" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 10</td>
+                        <td>
+                            
+                            <progress id="file2_101" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_101" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 11</td>
+                        <td>
+                            
+                            <progress id="file2_111" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_111" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+                    <tr>
+                        <td>Week 12</td>
+                        <td>
+                            
+                            <progress id="file2_121" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                        <td>
+                            
+                            <progress id="file_121" max="100" value="100.0">100.0%</progress>
+                            <span style="font-size:3mm">100.0%</span>
+                            
+                        </td>
+                    </tr>
+                
+            </tbody></table>
+        </div>
+    <br><br>
+    
+
+    
+    <button type="button" class="collapsible rowContent" data-toggle="collapse" href="#grading_policy">
+        Grading and Certification Policy
+    </button>
+    <div id="grading_policy" class="collapse" style="padding: 0px 10px">
+        <div style="display: grid; gap: 10px;">
+
+            <div style="width: 100%;">
+                
+                <div style="float: left">
+                    
+                    <br>
+                    <div style="text-align: justify;">The course is free to enroll and learn from. But if you want a certificate, you have to register and write the proctored exam conducted by us in person at any of the designated exam centres.</div><span style="font-family: Arial;"><div style="text-align: justify;">The exam is optional for a fee of Rs 1000/- (Rupees one thousand only).</div></span><span style="font-family: Arial;"><div style="text-align: justify;">Date and Time of Exams: <b>: April 24, 2026</b><span style="font-family: arial, helvetica, clean, sans-serif; font-size: 10pt;"><span style="font-family: Arial;">&nbsp;Morning session 9am to 12 noon; Afternoon Session 2pm to 5pm.</span></span></div></span><div style="font-size: 10pt; text-align: justify;"><span style="font-family: Arial; font-size: 10pt;">Registration url: Announcements will be made when the registration form is open for registrations.</span></div><span style="font-size: 10pt; font-family: Arial;"><div style="text-align: justify;"><span style="font-size: 10pt;">The online registration form has to be filled and the certification exam fee needs to be paid. More details will be made available when the exam registration form is published. If there are any changes, it will be mentioned then.</span></div></span><span style="font-size: 10pt; font-family: Arial;"><div style="text-align: justify;"><span style="font-size: 10pt;">Please check the form for more details on the cities where the exams will be held, the conditions you agree to when you fill the form etc.</span></div></span><div style="text-align: justify;"><span style="font-size: 13.3333px;"><br></span></div><b style="font-size: 10pt; font-family: Arial;">CRITERIA TO GET A CERTIFICATE</b><br><br><span style="font-size: 10pt; font-family: Arial;">Average assignment score = 25% of average of best 8 assignments out of the total 12 assignments given in the course. </span><br><span style="font-size: 10pt; font-family: Arial;">Exam score = 75% of the proctored certification exam score out of 100</span><br><br><span style="font-size: 10pt; font-family: Arial;">Final score = Average assignment score + Exam score</span><br><br><b>Please note that assignments encompass all types (including quizzes, programming tasks, and essay submissions) available in the specific week.</b><br> <br><b style="font-size: 10pt; font-family: Arial;">YOU WILL BE ELIGIBLE FOR A CERTIFICATE ONLY IF AVERAGE ASSIGNMENT SCORE &gt;=10/25 AND EXAM SCORE &gt;= 30/75. If one of the 2 criteria is not met, you will not get the certificate even if the Final score &gt;= 40/100.</b><br><br><span style="font-size: 10pt; font-family: Arial;">Certificate will have your name, photograph and the score in the final exam with the breakup.It will have the logos of NPTEL and IIT Kharagpur .It will be e-verifiable at </span><a href="http://nptel.ac.in/noc" target="_blank" title="" style="font-size: 10pt;">nptel.ac.in/noc</a><span style="font-size: 10pt; font-family: Arial;">.</span><br><br><span style="font-size: 10pt; font-family: Arial;">Only the e-certificate will be made available. Hard copies will not be dispatched.</span><br><br><span style="font-size: 10pt; font-family: Arial;">Once again, thanks for your interest in our online courses and certification. Happy learning. </span><br><br><div style="text-align: justify;"><span style="font-family: Arial; font-size: 10pt;">- NPTEL team</span></div>
+                    
+                    <hr>
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+    <br><br>
+    
+
+
+
+    
+    
+        
+    
+
+    <!-- Comment: Commented title below time being as it was getting irrelevant to content below it-->
+    <!--    <h3 class="rowContent">Subscriptions</h3>-->
+    
+        
+    
+        
+            <div class="rowContent">
+                Announcement: <br>You are currently receiving course related emails. <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/modules/unsubscribe?email=kushbahadursingh%40gmail.com&amp;s=CWf3CFTiik2I0Lak5YWmEViTyv6e1jGGebeQgohpTGo%3D">Click here to unsubscribe.</a>
+            </div>
+        
+    
+        
+            <div class="rowContent">
+                Discussion forum: <br>If you want to unsubscribe from forum <a href="https://onlinecourses.nptel.ac.in/noc26_cs37/modules/unsubscribe?email=kushbahadursingh%40gmail.com&amp;s=CWf3CFTiik2I0Lak5YWmEViTyv6e1jGGebeQgohpTGo%3D&amp;action=forum">Click here</a>
+            </div>
+        
+    
+
+    <div class="modal fade" id="feedbackModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="border-radius: 10px; overflow: hidden;">
+                <div class="modal-header" style="background-color: rgba(0, 0, 0, 0.6); border: none; padding: 20px;">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white; opacity: 0.8;">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                    <h4 class="modal-title" style="color: white; font-weight: normal;">Share your feedback!</h4>
+                </div>
+                <div class="modal-body" style="padding: 20px;">
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label>How would you rate your overall course experience?<span style="color: red;">*</span></label>
+                            <div class="star-rating" data-field="course_experience_rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>How would you rate the support provided by the course team?<span style="color: red;">*</span></label>
+                            <div class="star-rating" data-field="course_support_rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>How would you rate the quality of course content (videos and assignments)?<span style="color: red;">*</span></label>
+                            <div class="star-rating" data-field="content_quality_rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>How would you rate your exam experience?<span style="color: red;">*</span></label>
+                            <div class="star-rating" data-field="exam_experience_rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Please share any additional comments or feedback (Optional)</label>
+                            <textarea class="form-control" id="additional_comments" rows="3" maxlength="1000" style="resize: vertical; margin-bottom: 0px;"></textarea>
+                        </div>
+                        <div style="margin: 5px 0px 0px 0px; font-size: 12px; color: #666;">
+                            <strong>Note<span style="color: red;">*</span>:</strong> Please submit this feedback to proceed with downloading your certificate or marksheet.
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer" style="border: none; padding: 0px 20px 5px;">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" style="border-radius: 5px;">Skip</button>
+                    <button type="button" class="btn btn-primary" id="submitFeedback" style="border-radius: 5px; background-color: #007bff;">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .star-rating {
+            font-size: 32px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .star {
+            color: #ddd;
+            transition: color 0.2s;
+        }
+        .star.selected,
+        .star:hover,
+        .star:hover ~ .star {
+            color: #f39c12;
+        }
+        .star-rating:hover .star {
+            color: #f39c12;
+        }
+        .star-rating:hover .star:hover ~ .star {
+            color: #ddd;
+        }
+    </style>
+
+    <script>
+        (function() {
+            var feedbackEnabled = true;
+            var hasFeedbackSubmitted = false;
+            var pendingDownloadUrl = null;
+            var enableDownload = false
+
+            if (!feedbackEnabled) {
+                enableDownload=true;
+            }
+
+            var ratings = {
+                course_experience_rating: 0,
+                course_support_rating: 0,
+                content_quality_rating: 0,
+                exam_experience_rating: 0
+            };
+
+            document.querySelectorAll('.star-rating').forEach(function(ratingDiv) {
+                var field = ratingDiv.getAttribute('data-field');
+                ratingDiv.querySelectorAll('.star').forEach(function(star) {
+                    star.addEventListener('click', function() {
+                        var value = parseInt(this.getAttribute('data-value'));
+                        ratings[field] = value;
+                        ratingDiv.querySelectorAll('.star').forEach(function(s) {
+                            s.classList.remove('selected');
+                        });
+                        for (var i = 0; i < value; i++) {
+                            ratingDiv.querySelectorAll('.star')[i].classList.add('selected');
+                        }
+                    });
+                });
+            });
+
+            function showFeedbackModal(downloadUrl) {
+                pendingDownloadUrl = downloadUrl;
+                var modal = document.getElementById('feedbackModal');
+                if (modal && typeof jQuery !== 'undefined') {
+                    jQuery('#feedbackModal').modal('show');
+                }
+            }
+
+            function proceedToDownload() {
+                if (pendingDownloadUrl) {
+                    window.location.href = pendingDownloadUrl;
+                    pendingDownloadUrl = null;
+                }
+            }
+
+            function handleDownloadClick(e) {
+                e.preventDefault();
+                var downloadUrl = this.getAttribute('data-url');
+                if (!downloadUrl) return;
+
+                if (hasFeedbackSubmitted || enableDownload) {
+                    window.location.href = downloadUrl;
+                } else {
+                    showFeedbackModal(downloadUrl);
+                }
+            }
+
+            var certBtn = document.getElementById('download-certificate-btn');
+            var marksheetBtn = document.getElementById('download-marksheet-btn');
+            var marksheetBtnAlt = document.getElementById('download-marksheet-btn-alt');
+
+            if (certBtn) certBtn.addEventListener('click', handleDownloadClick);
+            if (marksheetBtn) marksheetBtn.addEventListener('click', handleDownloadClick);
+            if (marksheetBtnAlt) marksheetBtnAlt.addEventListener('click', handleDownloadClick);
+
+            var submitBtn = document.getElementById('submitFeedback');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function() {
+                    if (!ratings.course_experience_rating || !ratings.course_support_rating ||
+                        !ratings.content_quality_rating || !ratings.exam_experience_rating) {
+                        alert('Please provide all ratings before submitting.');
+                        return;
+                    }
+
+                    var comments = document.getElementById('additional_comments').value;
+                    var request = {
+                        xsrf_token: '1777267450/HfHOAkQoRJErYRjQT4_vutTttL4pYHnIFI0c8SDlTiQ=',
+                        payload: {
+                            course_experience_rating: ratings.course_experience_rating,
+                            course_support_rating: ratings.course_support_rating,
+                            content_quality_rating: ratings.content_quality_rating,
+                            exam_experience_rating: ratings.exam_experience_rating,
+                            additional_comments: comments
+                        }
+                    };
+
+                    var xhr = new XMLHttpRequest();
+                    xhr.open('POST', '/noc26_cs37/rest/course_feedback', true);
+                    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+                    xhr.onload = function() {
+                        if (xhr.status === 200) {
+                            hasFeedbackSubmitted = true;
+                            document.getElementById('additional_comments').value = '';
+                            if (typeof jQuery !== 'undefined') {
+                                jQuery('#feedbackModal').modal('hide');
+                            }
+                            setTimeout(function() {
+                                proceedToDownload();
+                            }, 300);
+                        } else {
+                            alert('Failed to submit feedback. Please try again.');
+                        }
+                    };
+                    xhr.send('request=' + encodeURIComponent(JSON.stringify(request)));
+                });
+            }
+        })();
+    </script>
+</div>
+<br>
+
+  
+
+  </div>
+    <script>
+  
+    showButterBar();
+    </script>
+</div>
+
+        <div class="gcb-html-hook" id="base-after-main-content-ends"><!-- base.after_main_content_ends --></div>
+      </div>
+    </div>
+    <div class="clear"></div>
+  </div>
+    <!-- footer section -->
+  <!--<div class="gcb-footer" id="gcb-footer">
+        <div class="gcb-aux">
+        <style>
+  .gcb-terms-block2 {
+          margin: auto;
+    max-width: 500px;
+          text-align: center;
+  }
+        </style>
+        <div id="gcb-terms"  class="gcb-terms-block2">
+          <p>&copy; 2014 NPTEL -
+            <a onclick='showPopupDiv("termsDiv"); return false;'>
+              
+              Privacy & Terms
+            </a> -
+            <a onclick='showPopupDiv("honorDiv"); return false;'>
+              
+              Honor Code
+            </a> -
+            <a onclick='showPopupDiv("faqDiv"); return false;'>
+              
+              FAQs
+            </a>
+            
+              <script type="text/javascript">
+              (function() {
+               var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+               po.src = 'https://apis.google.com/js/plusone.js?onload=onLoadCallback';
+               var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+               })();
+              </script>
+               - <span class="plusone-button" id="plusone-3" style="height: 20px; width: 70px; display: inline-block; text-indent: 0px; margin: 0px; padding: 0px; background-color: transparent; border-style: none; float: none; line-height: normal; font-size: 1px; vertical-align: top; background-position: initial initial; background-repeat: initial initial; ">
+                <g:plusone size="medium"></g:plusone>
+              </span>
+            
+          </p>
+        </div>
+        </div>
+      <div id="gcb-footer-global" role="contentinfo">
+        <div class="gcb-aux">
+          <div class="footer-logo-block">
+            <section>
+              <h3>A project of</h3>
+                  <a href="http://nptel.iitm.ac.in" target="_blank">
+                  <img src="https://storage.googleapis.com/swayam2-node/modules/nptel/assets/img/footer-logo-nptel.png"/>
+                  </a>
+            </section>
+          </div>
+          <div class="footer-logo-block">
+            <section>
+              <h3>In association with</h3>
+                  <a href="http://www.nasscom.in" target="_blank">
+                  <img src="https://storage.googleapis.com/swayam2-node/modules/nptel/assets/img/footer-logo-nasscom.png"/>
+                  </a>
+            </section>
+          </div>
+          <div class="footer-logo-block">
+            <section>
+              <h3>Funded by</h3>
+                  <a href="http://mhrd.gov.in" target="_blank">
+                  <img src="https://storage.googleapis.com/swayam2-node/modules/nptel/assets/img/footer-mhrd.png"/>
+                  </a>
+            </section>
+          </div>
+          <div class="footer-logo-block">
+            <section>
+              <h3>Powered by</h3>
+                  <a href="http://www.google.com" target="_blank">
+                  <img src="https://storage.googleapis.com/swayam2-node/modules/nptel/assets/img/footer-logo-google.png"/>
+                  </a>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>-->
+    
+    <!---->
+    <div id="back-to-top" style="bottom: 20px; right: 20px; position: fixed; display: none; z-index: 1;" onclick="topFunction()">
+      <img src="./Introduction To Internet Of Things - Course Progress_files/Up_arrow_48.png">
+</div>
+
+    <script>
+      backtotop = document.getElementById("back-to-top");
+        
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            let threshold_pixel_value=100;
+            if (document.body.scrollTop > threshold_pixel_value || document.documentElement.scrollTop > threshold_pixel_value) {
+                backtotop.style.display = "block";
+            } else {
+                backtotop.style.display = "none";
+            }
+        }
+
+        function topFunction() {
+            $(window).scrollTop(0);
+        }
+    </script>
+    
+
+
+  
+<script src="./Introduction To Internet Of Things - Course Progress_files/prettify.js.download" type="text/javascript" id="https://storage.googleapis.com/swayam2-node/assets/lib/google-code-prettify/prettify.js"></script><script src="./Introduction To Internet Of Things - Course Progress_files/activity-generic-1.3.js.download" type="text/javascript" id="https://storage.googleapis.com/swayam2-node/modules/nptel/assets/js/activity-generic-1.3.js"></script><script src="./Introduction To Internet Of Things - Course Progress_files/main.js.download" type="text/javascript" id="https://storage.googleapis.com/swayam2-node/modules/nptel/assets/js/main.js"></script></body><!-- header ends --></html>
